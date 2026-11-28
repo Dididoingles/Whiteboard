@@ -1,462 +1,430 @@
+
+<script>
+    if (!localStorage.getItem('whiteboard_seen_splash')) {
+      localStorage.setItem('whiteboard_seen_splash', '1');
+      location.replace('home/');
+    }
+  </script>
 <!DOCTYPE html>
 <html lang="pt-BR">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#F3E8D2" />
-<!-- Metatags de Compartilhamento -->
-<meta property="og:title" content="Darwin reader">
-<meta property="og:description" content="Vocabulário através da descoberta.">
-<meta property="og:image" content="https://dididoingles.github.io/darwin/assets/dtag.png">
-<meta property="og:url" content="https://dididoingles.github.io/darwin/assets/dtag.png">
-<meta property="og:type" content="website">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Darwin reader">
-<meta name="twitter:description" content="Vocabulário através da descoberta.">
-<meta name="twitter:image" content="https://dididoingles.github.io/darwin/assets/dtag.png">
-
-<!-- Favicon -->
-<link rel="icon" type="image/png" href="https://dididoingles.github.io/darwin/assets/darwinicon.png">
-
-<!-- Ícone do atalho no iPhone/iPad (180×180) -->
-<link rel="apple-touch-icon" sizes="180x180" href="https://dididoingles.github.io/darwin/assets/darwinicon.png">
-  <title>Start</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="preload" as="image" href="../assets/darwin.webp" />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Poppins:wght@400;500;600&display=swap"
-    rel="stylesheet"
-  />
-  <style>
-    /* =====================================================================
-       DARWIN — SPLASH (root index.html)
-       Standalone. Self-contained tokens.
-       ===================================================================== */
-
-    :root {
-      --parchment: #ffffff;
-      --wheat: #ffffff;
-      --umber: #271418;
-      --driftwood: #756554;
-      --terracotta: #790202;
-      --terracotta-dark: #8A4A30;
-      --sand: #D6C4A3;
-      --sand-border: rgba(214, 196, 163, 0.7);
-
-      --font-sans: 'Poppins', sans-serif;
-      --font-serif: 'Fraunces', serif;
-
-      --transition-smooth: 180ms cubic-bezier(0.16, 1, 0.3, 1);
-      --transition-slow: 700ms cubic-bezier(0.16, 1, 0.3, 1);
-
-      --letter-ms: 110ms;
-    }
-
-    *,
-    *::before,
-    *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html,
-    body {
-      height: 100%;
-    }
-
-    body {
-      font-family: var(--font-sans);
-      background-color: var(--parchment);
-      color: var(--umber);
-      min-height: 100dvh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 2rem 1.25rem;
-      -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
-    }
-
-    /* ---------------------------------------------------------------------
-       LAYOUT
-       --------------------------------------------------------------------- */
-    .splash {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      width: 100%;
-      max-width: 28rem;
-    }
-
-    /* ---------------------------------------------------------------------
-       ILLUSTRATION — borderless, edges fade into the parchment.
-       Two techniques combined:
-         1. CSS mask-image: radial + linear gradients → soft edges on all sides.
-         2. A ::after overlay painted in the parchment color at very low
-            opacity acts as a subtle "haze" so the fade never looks like a
-            hard crop if the source image is bright.
-       No border. No border-radius. No box-shadow.
-       --------------------------------------------------------------------- */
-    .splash-figure {
-      position: relative;
-      width: 100%;
-      max-width: 22rem;
-      margin: 0 0 0rem;
-      opacity: 0;
-      transform: translateY(8px);
-      transition:
-        opacity var(--transition-slow),
-        transform var(--transition-slow);
-      pointer-events: none;
-    }
-
-    .splash-figure img {
-      display: block;
-      width: 100%;
-      height: auto;
-      max-height: 38vh;
-      object-fit: contain;
-
-      /* Reserve the image's space before it decodes, so the layout
-         never shifts when bytes arrive (prevents the cold-cache "slice"). */
-      aspect-ratio: 4 / 3;
-
-      /* The mask fades every edge of the image rectangle into transparency,
-         so the illustration appears to dissolve into the parchment. */
-      -webkit-mask-image: radial-gradient(
-        ellipse 75% 75% at 50% 50%,
-        #000 55%,
-        rgba(0, 0, 0, 0.85) 72%,
-        rgba(0, 0, 0, 0.4) 88%,
-        transparent 100%
-      );
-      mask-image: radial-gradient(
-        ellipse 75% 75% at 50% 50%,
-        #000 55%,
-        rgba(0, 0, 0, 0.85) 72%,
-        rgba(0, 0, 0, 0.4) 88%,
-        transparent 100%
-      );
-      -webkit-mask-repeat: no-repeat;
-      mask-repeat: no-repeat;
-      -webkit-mask-size: 100% 100%;
-      mask-size: 100% 100%;
-    }
-
-    /* Optional: a very soft parchment haze over the image so the
-       dissolve matches the background tone even on bright illustrations. */
-    .splash-figure::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background-color: var(--parchment);
-      opacity: 0.06;
-      pointer-events: none;
-      -webkit-mask-image: radial-gradient(
-        ellipse 75% 75% at 50% 50%,
-        transparent 55%,
-        #000 100%
-      );
-      mask-image: radial-gradient(
-        ellipse 75% 75% at 50% 50%,
-        transparent 55%,
-        #000 100%
-      );
-    }
-
-    body.is-ready .splash-figure {
-      opacity: 1;
-      transform: translateY(0);
-      pointer-events: auto;
-      transition-delay: 120ms;
-    }
-
-    /* ---------------------------------------------------------------------
-       WORDMARK
-       --------------------------------------------------------------------- */
-    .splash-wordmark {
-      font-family: var(--font-serif);
-      font-size: clamp(3.25rem, 12vw, 5.5rem);
-      font-weight: 600;
-      line-height: 1;
-      letter-spacing: -0.03em;
-      color: var(--umber);
-      font-variation-settings: 'SOFT' 65;
-      display: flex;
-      justify-content: center;
-      margin-bottom: 0.5rem;
-      user-select: none;
-    }
-
-    .splash-wordmark .letter {
-      display: inline-block;
-      opacity: 0;
-      transform: translateY(0.18em);
-      animation: letter-in 520ms var(--transition-smooth) forwards;
-      animation-delay: calc(var(--i) * var(--letter-ms));
-    }
-
-    @keyframes letter-in {
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    /* ---------------------------------------------------------------------
-       TAGLINE
-       --------------------------------------------------------------------- */
-    .splash-tagline {
-      font-size: 0.8rem;
-      font-weight: 500;
-      letter-spacing: 0.18em;
-      color: var(--terracotta);
-      opacity: 0;
-      transform: translateY(6px);
-      transition:
-        opacity var(--transition-slow),
-        transform var(--transition-slow);
-      margin-bottom: 2.25rem;
-    }
-
-    body.is-ready .splash-tagline {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* ---------------------------------------------------------------------
-       BUTTON — with shine sweep on hover.
-       The shine is a ::before pseudo-element that holds a diagonal
-       linear-gradient band. It sits off-screen left by default and
-       sweeps across to the right when :hover (or :focus-visible) fires.
-       --------------------------------------------------------------------- */
-    .splash-cta {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-      padding: 0.85rem 1.6rem;
-      font-family: var(--font-sans);
-      font-size: 0.9rem;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      color: var(--parchment);
-      background-color: var(--terracotta);
-      border: 1px solid var(--terracotta);
-      border-radius: 0.75rem;
-      text-decoration: none;
-      cursor: pointer;
-      overflow: hidden;       /* clip the shine band inside the button */
-      isolation: isolate;      /* keep ::before stacking clean */
-      opacity: 0;
-      transform: translateY(6px);
-      transition:
-        opacity var(--transition-slow),
-        transform var(--transition-slow),
-        background-color var(--transition-smooth),
-        border-color var(--transition-smooth);
-    }
-
-    /* The shine band — parked off to the left, invisible until hover. */
-    .splash-cta::before {
-      content: '';
-      position: absolute;
-      top: -50%;
-      bottom: -50%;
-      left: -60%;
-      width: 45%;
-      background: linear-gradient(
-        100deg,
-        rgba(255, 255, 255, 0) 0%,
-        rgba(255, 255, 255, 0.28) 45%,
-        rgba(255, 255, 255, 0.55) 50%,
-        rgba(255, 255, 255, 0.28) 55%,
-        rgba(255, 255, 255, 0) 100%
-      );
-      transform: skewX(-18deg);
-      pointer-events: none;
-      z-index: 1;
-      opacity: 0;
-    }
-
-    /* Content stays above the shine. */
-    .splash-cta > * {
-      position: relative;
-      z-index: 2;
-    }
-
-    /* Text node fallback (if the label is not wrapped): push the
-       whole element's inline flow above the pseudo-element by z-index
-       on the element itself and isolating the stacking context. */
-    .splash-cta {
-      z-index: 0;
-    }
-
-    body.is-ready .splash-cta {
-      opacity: 1;
-      transform: translateY(0);
-      transition-delay: 220ms;
-    }
-
-    .splash-cta:hover,
-    .splash-cta:focus-visible {
-      background-color: #c00000;
-      border-color: #c00000;
-    }
-
-    /* Trigger the sweep on hover and on keyboard focus. */
-    .splash-cta:hover::before,
-    .splash-cta:focus-visible::before {
-      animation: shine-sweep 900ms cubic-bezier(0.22, 1, 0.36, 1) 1 forwards;
-    }
-
-    @keyframes shine-sweep {
-      0% {
-        left: -60%;
-        opacity: 0;
-      }
-      15% {
-        opacity: 1;
-      }
-      100% {
-        left: 115%;
-        opacity: 1;
-      }
-    }
-
-    .splash-cta:focus-visible {
-      outline: 2px solid var(--umber);
-      outline-offset: 3px;
-    }
-
-    .splash-cta svg {
-      width: 0.9rem;
-      height: 0.9rem;
-    }
-
-    /* ---------------------------------------------------------------------
-       REDUCED MOTION
-       --------------------------------------------------------------------- */
-    @media (prefers-reduced-motion: reduce) {
-      .splash-wordmark .letter {
-        animation: none;
-        opacity: 1;
-        transform: none;
-      }
-      .splash-figure,
-      .splash-tagline,
-      .splash-cta {
-        transition-duration: 200ms;
-      }
-      .splash-cta:hover::before,
-      .splash-cta:focus-visible::before {
-        animation: none;
-      }
-    }
-
-    /* ---------------------------------------------------------------------
-       SMALL SCREENS
-       --------------------------------------------------------------------- */
-    @media (max-width: 380px) {
-      .splash-figure { max-width: 17rem; margin-bottom: 1.25rem; }
-      .splash-tagline { margin-bottom: 1.75rem; }
-      .splash-cta { padding: 0.75rem 1.3rem; font-size: 0.85rem; }
-    }
-
-    @media (min-height: 800px) {
-      .splash-figure { max-width: 24rem; }
-    }
-  </style>
-</head>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="icon" type="image/png" href="https://dididoingles.github.io/estudeconosco/favicon.png">
+        <title>White.board</title>
+        
+        <!-- SEO / compartilhamento -->
+        <meta name="description" content="Quadro branco interativo para aulas de inglês. Escreva, formate textos, jogue e pesquise palavras sem sair da tela.">
+        <link rel="canonical" href="https://dididoingles.github.io/Whiteboard/">
+        
+        <!-- Open Graph (WhatsApp, Facebook, LinkedIn) -->
+        <meta property="og:title" content="White.board">
+        <meta property="og:description" content="Quadro branco interativo para aulas de inglês.">
+        <meta property="og:type" content="website">
+        <meta property="og:url" content="https://dididoingles.github.io/Whiteboard/">
+        <meta property="og:image" content="https://dididoingles.github.io/Whiteboard/preview.png">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:locale" content="pt_BR">
+        
+        <!-- Twitter Card -->
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="twitter:title" content="White.board">
+        <meta name="twitter:description" content="Quadro branco interativo para aulas de inglês.">
+        <meta name="twitter:image" content="https://dididoingles.github.io/Whiteboard/preview.png">
+        
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Poppins:wght@300;400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.1/fabric.min.js"></script>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+        
+        <link rel="stylesheet" href="css/style.css">
+        </head>
 <body>
-  <main class="splash" aria-label="Bem-vindo">
-    <figure class="splash-figure" id="splashFigure">
-      <img src="https://dididoingles.github.io/marsroleplay/favicon.png" alt="" width="800" height="600" decoding="async" />
-    </figure>
 
-    <h1 class="splash-wordmark" id="splashWordmark" aria-label="Whiteboard"></h1>
-    <p class="splash-tagline">/ ˈwʌɪtbɔːd /</p>
+<!-- Tooltip global -->
+<div id="global-tooltip" class="global-tooltip"></div>
 
-    <p class="splash-tagline">Ensine e aprenda gratuitamente</p>
+<!-- ==========================================================================
+     SIDEBAR DESKTOP COM ALÇA PARA ABRIR / COLAPSAR
+     ========================================================================== -->
+     <aside id="sidebar" aria-label="Ferramentas do quadro">
+        <div class="sidebar-inner">
+          <div class="tool-grid">
+            <div class="side-item" onclick="openIconModal()" data-tooltip="Inserir ícone">
+              <i class="fa-solid fa-icons"></i>
+              <span class="side-label"></span>
+            </div>
+            <div class="side-item" onclick="openPostItModal()" data-tooltip="Post-it">
+              <i class="fa-solid fa-note-sticky"></i>
+              <span class="side-label"></span>
+            </div>
+            <div class="side-item" onclick="undo()" data-tooltip="Desfazer (Ctrl+Z)">
+              <i class="fa-solid fa-rotate-left"></i>
+              <span class="side-label"></span>
+            </div>
+            <div class="side-item" onclick="downloadCanvas()" data-tooltip="Baixar PNG" style="color:#5f5e5ee0;">
+              <i class="fa-solid fa-download"></i>
+              <span class="side-label"></span>
+            </div>
+            <div class="side-item" onclick="manualSave()" data-tooltip="Salvar agora" style="color:#333333a4;">
+              <i class="fa-solid fa-floppy-disk"></i>
+              <span class="side-label"></span>
+            </div>
+          </div>
+      
+          <hr class="drawer-divider">
+      
+      
+       
+      </aside>
 
-    <a class="splash-cta" id="splashCta" href="../">
-      <span>Começar a usar</span>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <line x1="5" y1="12" x2="19" y2="12"></line>
-        <polyline points="12 5 19 12 12 19"></polyline>
-      </svg>
-    </a>
-  </main>
+<!-- ==========================================================================
+     HEADER UNIFICADO
+     ========================================================================== -->
+<header class="app-header">
+  <div class="brand">
+    <img src="favicon.png" alt="" class="brand-icon" aria-hidden="true">
+    <span class="brand-title">White.board</span>
+    <span class="brand-divider hide-mobile" aria-hidden="true"></span>
+    <span class="brand-subtitle hide-mobile">@dicarvalho.prof</span>
+  </div>
 
-  <script>
-    (function () {
-      const word = 'Whiteboard.';
-      const wordmark = document.getElementById('splashWordmark');
-      const figure = document.getElementById('splashFigure');
-      const figureImg = figure ? figure.querySelector('img') : null;
-      const LETTER_MS = 110;
-      const LETTER_ANIM = 520;
+  <div class="header-meta hide-mobile">
+    <span id="word-counter">0 palavras · 0 caracteres</span>
+    <span id="save-indicator"></span>
+  </div>
 
-      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (reduce) {
-        wordmark.textContent = word;
-        document.body.classList.add('is-ready');
-        return;
-      }
+  <nav class="mode-switch" role="tablist">
+    <button class="mode-tab active" id="tabBoard" onclick="switchTab('Quadro', this)" role="tab" aria-selected="true">
+      <i class="fa-solid fa-pen-to-square"></i> <span class="tab-label"></span>
+    </button>
+    <button class="mode-tab" id="tabGame" onclick="switchTab('Modo-game', this)" role="tab" aria-selected="false">
+      <i class="fa-solid fa-gamepad"></i> <span class="tab-label"></span>
+    </button>
+  </nav>
 
-      word.split('').forEach((ch, i) => {
-        const span = document.createElement('span');
-        span.className = 'letter';
-        span.textContent = ch;
-        span.style.setProperty('--i', i);
-        wordmark.appendChild(span);
-      });
+  <div class="header-actions">
+    <div class="tool-toggle" role="group" aria-label="Modo de ferramenta">
+      <button class="tool-toggle-btn active" id="toolTextBtn" onclick="setToolMode('text')" title="Modo Texto" aria-label="Modo Texto">
+        <i class="fa-solid fa-font"></i>
+      </button>
+      <button class="tool-toggle-btn" id="toolDrawBtn" onclick="setToolMode('draw')" title="Modo Desenho" aria-label="Modo Desenho">
+        <i class="fa-solid fa-pencil"></i>
+      </button>
+    </div>
 
-      const typeDuration = (word.length - 1) * LETTER_MS + LETTER_ANIM;
+    <!-- Paleta de cores -->
+    <button class="header-icon-btn" onclick="openColorPaletteModal()" data-tooltip="Paleta de cores" aria-label="Paleta de cores">
+      <i class="fa-solid fa-palette"></i>
+    </button>
 
-      // Gate the reveal on the image being ready to paint.
-      // Whichever finishes last (typing OR image decode) triggers is-ready,
-      // so the fade never runs on a half-decoded bitmap on a cold cache.
-      const imageReady = new Promise((resolve) => {
-        if (!figureImg) return resolve();
+    <!-- Grade de fundo -->
+    <button class="header-icon-btn" id="gridToggleBtn" onclick="toggleGrid()" data-tooltip="Grade de fundo" aria-label="Grade de fundo">
+      <i class="fa-solid fa-border-all"></i>
+    </button>
 
-        // Warm cache: already decoded and paintable.
-        if (figureImg.complete && figureImg.naturalWidth > 0) {
-          resolve();
-          return;
-        }
+    <!-- Tema claro/escuro (sai no mobile) -->
+    <button class="header-icon-btn hide-mobile" id="themeToggleBtn" onclick="toggleTheme()" data-tooltip="Tema claro/escuro" aria-label="Tema claro/escuro">
+      <i class="fa-solid fa-moon"></i>
+    </button>
 
-        const onError = () => {
-          // Missing / broken image: hide the whole figure so no
-          // browser broken-image glyph ever appears. Reveal proceeds.
-          if (figure) figure.setAttribute('hidden', '');
-          resolve();
-        };
+    <!-- Modo apresentação (sai no mobile) -->
+    <button class="header-icon-btn hide-mobile" id="presentationBtn" onclick="enterPresentationMode()" data-tooltip="Modo apresentação" aria-label="Modo apresentação">
+      <i class="fa-solid fa-expand"></i>
+    </button>
 
-        figureImg.addEventListener('load', () => resolve(), { once: true });
-        figureImg.addEventListener('error', onError, { once: true });
+    <button class="header-icon-btn" onclick="promptClearBoard()" data-tooltip="Limpar quadro" aria-label="Limpar quadro">
+      <i class="fa-solid fa-trash-can"></i>
+    </button>
 
-        // decode() gives us a stronger guarantee (fully decoded, not just
-        // bytes downloaded). Falls back to the load event where unsupported.
-        if (typeof figureImg.decode === 'function') {
-          figureImg.decode().then(() => resolve()).catch(() => resolve());
-        }
-      });
+    <button class="tutorial-btn" onclick="openModal('tutorialModal')">
+      <i class="fa-solid fa-circle-question"></i> <span class="tutorial-label">Aprenda a usar</span>
+    </button>
+  </div>
+</header>
 
-      const typeReady = new Promise((resolve) => {
-        window.setTimeout(resolve, typeDuration);
-      });
+<!-- ==========================================================================
+     WRAPPER COM SLIDE
+     ========================================================================== -->
+<div id="screens-wrapper">
 
-      Promise.all([typeReady, imageReady]).then(() => {
-        document.body.classList.add('is-ready');
-      });
-    })();
-  </script>
+  <!-- WHITEBOARD -->
+  <div id="screen-Quadro" class="screen-slide">
+    <div id="quadro-layout">
+      <div id="canvas-container" class="text-mode">
+        <canvas id="whiteboard"></canvas>
+
+        <div id="text-format-bar">
+          <button class="fmt-color-btn" title="Cor do texto" aria-label="Cor do texto">
+            <span class="color-dot" id="fmtColorDot"></span>
+            <input type="color" id="fmtColorInput" value="#000000">
+          </button>
+
+          <div class="highlight-wrapper">
+            <button class="fmt-btn" id="fmtHighlight" onclick="toggleHighlightPalette(event)" title="Marca-texto" aria-label="Marca-texto">
+              <i class="fa-solid fa-highlighter"></i>
+            </button>
+            <div id="highlight-palette">
+              <button class="highlight-swatch" style="background:#ffe680" onclick="applyHighlight('#ffe680')" title="Amarelo"></button>
+              <button class="highlight-swatch" style="background:#b8e6c1" onclick="applyHighlight('#b8e6c1')" title="Verde"></button>
+              <button class="highlight-swatch" style="background:#ffb3c6" onclick="applyHighlight('#ffb3c6')" title="Rosa"></button>
+              <button class="highlight-swatch" style="background:#a8d5ff" onclick="applyHighlight('#a8d5ff')" title="Azul"></button>
+              <button class="highlight-swatch remove" onclick="applyHighlight(null)" title="Remover">
+                <i class="fa-solid fa-xmark"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="fmt-divider"></div>
+
+          <button class="fmt-btn" id="fmtBold" onclick="toggleTextStyle('bold')" title="Negrito (Ctrl+B)" aria-label="Negrito">
+            <i class="fa-solid fa-bold"></i>
+          </button>
+          <button class="fmt-btn" id="fmtItalic" onclick="toggleTextStyle('italic')" title="Itálico (Ctrl+I)" aria-label="Itálico">
+            <i class="fa-solid fa-italic"></i>
+          </button>
+          <button class="fmt-btn" id="fmtUnderline" onclick="toggleTextStyle('underline')" title="Sublinhado (Ctrl+U)" aria-label="Sublinhado">
+            <i class="fa-solid fa-underline"></i>
+          </button>
+          <button class="fmt-btn" id="fmtStrike" onclick="toggleTextStyle('strikethrough')" title="Tachado" aria-label="Tachado">
+            <i class="fa-solid fa-strikethrough"></i>
+          </button>
+
+          <div class="fmt-divider"></div>
+
+          <button class="fmt-btn font-size-btn" onclick="changeFontSize(-2)" title="Diminuir fonte" aria-label="Diminuir fonte">
+            A−
+          </button>
+          <button class="fmt-btn font-size-btn" onclick="changeFontSize(2)" title="Aumentar fonte" aria-label="Aumentar fonte">
+            A+
+          </button>
+
+          <div class="fmt-divider"></div>
+
+          <button class="fmt-btn" id="fmtSearch" onclick="searchOnGoogle()" title="Pesquisar no Google" aria-label="Pesquisar no Google">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </button>
+          <button class="fmt-btn" id="fmtImages" onclick="openGoogleImages()" title="Google Imagens" aria-label="Google Imagens">
+            <i class="fa-solid fa-image"></i>
+          </button>
+          <button class="fmt-btn" id="fmtTranslate" onclick="openGoogleTranslate()" title="Google Translate" aria-label="Google Translate">
+            <i class="fa-solid fa-language"></i>
+          </button>
+          <button class="fmt-btn" id="fmtCambridge" onclick="openCambridge()" title="Cambridge Dictionary" aria-label="Cambridge Dictionary">
+            <i class="fa-solid fa-book-open"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GAME MODE -->
+  <div id="screen-Modo-game" class="screen-slide">
+    <div style="text-align:center; margin-bottom: 24px; margin-top: 34px;  letter-spacing: 2;">
+      <button class="phrase-btn" style="width:auto; padding:10px 20px; font-family: 'Courier New', Courier, monospace; font-size: 14px;font-weight:600; background: var(--primary-red); color:#fff;" onclick="startHangman()">
+        Sortear do quadro
+      </button>
+    </div>
+
+    <div class="game-container">
+      <div class="hangman-word-row">
+        <div id="hangman-word-display">_ _ _ _ _</div>
+      </div>
+
+      <div class="hangman-main-row">
+        <canvas id="hangman-canvas" width="180" height="220"></canvas>
+      </div>
+
+      <div class="keyboard-grid" id="game-keyboard"></div>
+
+      <div id="game-message-area">
+        <p id="game-message" style="font-weight:600; font-size:16px; margin:0;"></p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ==========================================================================
+     BARRA INFERIOR MOBILE (inserir ícone, post-it, paleta de cores, desfazer, baixar)
+     ========================================================================== -->
+     <nav class="mobile-bottom-bar" id="mobileBottomBar" aria-label="Ferramentas rápidas">
+        <span class="mobile-nav__thumb" id="mobileNavThumb" aria-hidden="true"></span>
+        <button type="button" class="mobile-bottom-btn" onclick="openIconModal()" aria-label="Inserir ícone">
+          <i class="fa-solid fa-icons"></i>
+        </button>
+        <button type="button" class="mobile-bottom-btn" onclick="openPostItModal()" aria-label="Post-it">
+          <i class="fa-solid fa-note-sticky"></i>
+        </button>
+        <button type="button" class="mobile-bottom-btn" onclick="openColorPaletteModal()" aria-label="Paleta de cores">
+          <i class="fa-solid fa-palette"></i>
+        </button>
+        <button type="button" class="mobile-bottom-btn" onclick="undo()" aria-label="Desfazer">
+          <i class="fa-solid fa-rotate-left"></i>
+        </button>
+        <button type="button" class="mobile-bottom-btn" onclick="downloadCanvas()" aria-label="Baixar PNG">
+          <i class="fa-solid fa-download"></i>
+        </button>
+      </nav>
+
+<!-- ==========================================================================
+     MODAIS
+     ========================================================================== -->
+
+<div id="iconModal" class="modal-overlay" onclick="if(event.target === this) closeModal('iconModal')">
+  <div class="modal-card">
+    <h3><i class="fa-solid fa-icons"></i> Selecione um ícone</h3>
+    <div class="icon-grid" id="icon-picker-grid"></div>
+    <div class="modal-actions">
+      <button class="btn-modal btn-modal-secondary" onclick="closeModal('iconModal')">Fechar</button>
+    </div>
+  </div>
+</div>
+
+<div id="postItModal" class="modal-overlay" onclick="if(event.target === this) closeModal('postItModal')">
+  <div class="modal-card" style="max-width: 320px;">
+    <h3><i class="fa-solid fa-note-sticky"></i> Escolha um post-it</h3>
+    <div class="postit-grid">
+      <button class="postit-option" style="background:#ffe680" onclick="addPostIt('#ffe680')" aria-label="Post-it amarelo"></button>
+      <button class="postit-option" style="background:#ffb3c6" onclick="addPostIt('#ffb3c6')" aria-label="Post-it rosa"></button>
+      <button class="postit-option" style="background:#b8e6c1" onclick="addPostIt('#b8e6c1')" aria-label="Post-it verde"></button>
+      <button class="postit-option" style="background:#a8d5ff" onclick="addPostIt('#a8d5ff')" aria-label="Post-it azul"></button>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-modal btn-modal-secondary" onclick="closeModal('postItModal')">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<div id="colorPaletteModal" class="modal-overlay" onclick="if(event.target === this) closeModal('colorPaletteModal')">
+  <div class="modal-card" style="max-width: 340px;">
+    <h3><i class="fa-solid fa-palette"></i> Escolha a cor</h3>
+    <div class="color-swatch-grid">
+      <button type="button" class="color-swatch" style="background:#000000" data-color="#000000" onclick="selectColorFromModal('#000000', this)" aria-label="Preto"></button>
+      <button type="button" class="color-swatch" style="background:#555555" data-color="#555555" onclick="selectColorFromModal('#555555', this)" aria-label="Cinza escuro"></button>
+      <button type="button" class="color-swatch" style="background:#999999" data-color="#999999" onclick="selectColorFromModal('#999999', this)" aria-label="Cinza"></button>
+      <button type="button" class="color-swatch" style="background:#ffffff" data-color="#ffffff" onclick="selectColorFromModal('#ffffff', this)" aria-label="Branco"></button>
+      <button type="button" class="color-swatch" style="background:#c20000" data-color="#c20000" onclick="selectColorFromModal('#c20000', this)" aria-label="Vermelho"></button>
+      <button type="button" class="color-swatch" style="background:#ff66b2" data-color="#ff66b2" onclick="selectColorFromModal('#ff66b2', this)" aria-label="Rosa"></button>
+      <button type="button" class="color-swatch" style="background:#ff8800" data-color="#ff8800" onclick="selectColorFromModal('#ff8800', this)" aria-label="Laranja"></button>
+      <button type="button" class="color-swatch" style="background:#ffcc00" data-color="#ffcc00" onclick="selectColorFromModal('#ffcc00', this)" aria-label="Amarelo"></button>
+      <button type="button" class="color-swatch" style="background:#008800" data-color="#008800" onclick="selectColorFromModal('#008800', this)" aria-label="Verde"></button>
+      <button type="button" class="color-swatch" style="background:#00c8a0" data-color="#00c8a0" onclick="selectColorFromModal('#00c8a0', this)" aria-label="Turquesa"></button>
+      <button type="button" class="color-swatch" style="background:#00b0ff" data-color="#00b0ff" onclick="selectColorFromModal('#00b0ff', this)" aria-label="Ciano"></button>
+      <button type="button" class="color-swatch" style="background:#0044cc" data-color="#0044cc" onclick="selectColorFromModal('#0044cc', this)" aria-label="Azul"></button>
+      <button type="button" class="color-swatch" style="background:#3d2bb5" data-color="#3d2bb5" onclick="selectColorFromModal('#3d2bb5', this)" aria-label="Índigo"></button>
+      <button type="button" class="color-swatch" style="background:#8800cc" data-color="#8800cc" onclick="selectColorFromModal('#8800cc', this)" aria-label="Roxo"></button>
+      <button type="button" class="color-swatch" style="background:#795548" data-color="#795548" onclick="selectColorFromModal('#795548', this)" aria-label="Marrom"></button>
+      <button type="button" class="color-swatch" style="background:#c8a27a" data-color="#c8a27a" onclick="selectColorFromModal('#c8a27a', this)" aria-label="Bege"></button>
+
+      <button type="button" class="color-swatch color-swatch-custom" aria-label="Cor personalizada">
+        <i class="fa-solid fa-droplet"></i>
+        <input type="color" id="modal-custom-picker" value="#000000" onchange="selectColorFromModal(this.value, this.closest('.color-swatch'))">
+      </button>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-modal btn-modal-secondary" onclick="closeModal('colorPaletteModal')">Fechar</button>
+    </div>
+  </div>
+</div>
+
+<div id="confirmModal" class="modal-overlay" onclick="if(event.target === this) closeConfirmModal()">
+  <div class="modal-card" style="text-align:center;">
+    <h3 id="confirmModalTitle">Confirmação</h3>
+    <p id="confirmModalMessage" style="font-size:14px; color:#555; margin-bottom:20px;"></p>
+    <div class="modal-actions">
+      <button class="btn-modal btn-modal-secondary" onclick="closeConfirmModal()">Cancelar</button>
+      <button id="confirmModalActionBtn" class="btn-modal btn-modal-primary">Confirmar</button>
+    </div>
+  </div>
+</div>
+
+<div id="tutorialModal" class="modal-overlay" onclick="if(event.target === this) closeModal('tutorialModal')">
+  <div class="modal-card">
+    <h3><i class="fa-solid fa-graduation-cap"></i> Tutorial rápido</h3>
+
+    <h4 class="tutorial-section-title"><i class="fa-solid fa-keyboard"></i> Atalhos</h4>
+    <ul class="shortcut-list">
+      <li><span><i class="fa-solid fa-font"></i> Modo texto</span><span class="shortcut-key">Ctrl + T</span></li>
+      <li><span><i class="fa-solid fa-pen"></i> Modo desenho</span><span class="shortcut-key">Ctrl + L</span></li>
+      <li><span><i class="fa-solid fa-bold"></i> Negrito</span><span class="shortcut-key">Ctrl + B</span></li>
+      <li><span><i class="fa-solid fa-italic"></i> Itálico</span><span class="shortcut-key">Ctrl + I</span></li>
+      <li><span><i class="fa-solid fa-underline"></i> Sublinhado</span><span class="shortcut-key">Ctrl + U</span></li>
+      <li><span><i class="fa-solid fa-rotate-left"></i> Desfazer</span><span class="shortcut-key">Ctrl + Z</span></li>
+      <li><span><i class="fa-solid fa-rotate-right"></i> Refazer</span><span class="shortcut-key">Ctrl + Shift + Z</span></li>
+      <li><span><i class="fa-solid fa-floppy-disk"></i> Salvar</span><span class="shortcut-key">Ctrl + S</span></li>
+      <li><span><i class="fa-solid fa-expand"></i> Sair do modo apresentação</span><span class="shortcut-key">Esc</span></li>
+      <li><span><i class="fa-solid fa-trash-can"></i> Excluir</span><span class="shortcut-key">Delete</span></li>
+    </ul>
+
+    <h4 class="tutorial-section-title"><i class="fa-solid fa-computer-mouse"></i> Cliques</h4>
+    <ul class="shortcut-list">
+      <li><span><i class="fa-solid fa-i-cursor"></i> Duplo clique (vazio)</span><span>Criar texto</span></li>
+      <li><span><i class="fa-solid fa-i-cursor"></i> Duplo clique (texto)</span><span>Editar texto</span></li>
+      <li><span><i class="fa-solid fa-arrows-up-down-left-right"></i> Clique simples</span><span>Mover / selecionar</span></li>
+      <li><span><i class="fa-solid fa-highlighter"></i> Marca-texto</span><span>Destaca a seleção</span></li>
+      <li><span><i class="fa-solid fa-paste"></i> Ctrl + V</span><span>Colar imagem no quadro</span></li>
+    </ul>
+
+    <h4 class="tutorial-section-title"><i class="fa-solid fa-wand-magic-sparkles"></i> Extras</h4>
+    <ul class="shortcut-list">
+      <li><span><i class="fa-solid fa-border-all"></i> Grade de fundo</span><span>Alinha o conteúdo</span></li>
+      <li><span><i class="fa-solid fa-moon"></i> Tema escuro</span><span>Fundo azul-escuro</span></li>
+      <li><span><i class="fa-solid fa-expand"></i> Modo apresentação</span><span>Esconde a UI</span></li>
+    </ul>
+
+    <button class="btn-modal btn-modal-primary" style="width:100%; margin-top:15px;" onclick="closeModal('tutorialModal')">Entendi!</button>
+  </div>
+</div>
+
+<div id="licenseModal" class="modal-overlay" onclick="if(event.target === this) closeModal('licenseModal')">
+  <div class="modal-card" style="text-align:center;">
+    <h3><i class="fa-solid fa-scale-balanced"></i> Licença & Termos de uso</h3>
+    <div style="text-align:left; font-size:13px; color:#444; line-height:1.6; margin:15px 0;">
+      <p style="margin-bottom:10px;">
+        <strong><i class="fa-solid fa-circle-check" style="color:#2e7d32;"></i> Uso gratuito:</strong> Esta ferramenta é inteiramente gratuita para professores, alunos e educadores utilizarem em suas aulas.
+      </p>
+      <p style="margin-bottom:0;">
+        <strong><i class="fa-solid fa-ban" style="color: var(--primary-red);"></i> Proibida a comercialização:</strong> É estritamente proibida a venda, revenda ou distribuição comercial deste código e software.
+      </p>
+    </div>
+    <button class="btn-modal btn-modal-primary" style="width:100%; margin-top:10px;" onclick="closeModal('licenseModal')">Entendi</button>
+  </div>
+</div>
+
+<div id="toast" class="toast-notification"></div>
+
+<!-- ==========================================================================
+     MODAL "FUNCIONA MELHOR NO PC" (mobile)
+     Aparece 1x por dia em telas < 768px.
+     ========================================================================== -->
+<div id="desktop-modal" class="modal-overlay">
+  <div class="modal-card desktop-card">
+    <div class="desktop-icon">
+      <i class="fa-solid fa-desktop"></i>
+    </div>
+    <h3>Funciona melhor no computador</h3>
+    <p class="desktop-text">
+      Esta lousa foi desenvolvida para telas grandes.<br>
+      No computador você tem mais espaço, ferramentas<br>
+      e uma experiência completa.
+    </p>
+
+    <div class="desktop-link-box">
+      <span class="desktop-link" id="desktop-link-text">https://dididoingles.github.io/Whiteboard/</span>
+      <button class="desktop-copy-btn" id="btn-copy-link" aria-label="Copiar link">
+        <i class="fa-solid fa-copy"></i>
+      </button>
+    </div>
+
+    <button class="btn-modal btn-modal-primary desktop-continue-btn" id="btn-desktop-continue">
+      Continuar no celular mesmo assim
+    </button>
+  </div>
+</div>
+
+<script src="js/script.js"></script>
 </body>
 </html>
